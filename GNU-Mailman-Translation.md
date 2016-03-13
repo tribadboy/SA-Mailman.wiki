@@ -3,6 +3,7 @@
 源自《The Architecture of Open Source Applications》II 第十章
   
 _[http://aosabook.org/en/mailman.html](http://aosabook.org/en/mailman.html)_
+#####注：由于本人英语水平一般，图灵社区的翻译计划恰好没有这篇文章，翻译有些磕磕绊绊，若有难以读懂和理解之处，敬请谅解
 ***
 ![picture](http://aosabook.org/images/cover2.jpg)
 ***
