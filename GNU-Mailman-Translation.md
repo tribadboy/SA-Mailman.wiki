@@ -156,3 +156,7 @@ master会相应这四种信号，但工作量不会超过将其转交给其子�
   
   
 ##10.6.Handlers和Pipelines
+  
+一旦一个消息以其方式通过链和规则，并且被同意发送，消息必须进一步处理，才可以交付给最终收件人。例如，一些表头可能会增加或删除，有些信息可能会得到一些额外的装饰以提供了重要的免责声明或信息，比如如何离开邮件列表。这些修改是由一个包含一系列handlers的管道执行的。在类似的链和规则下，管道和handlers是可扩展的，但对于一般情况，有大量的内置管道。Handlers有类似的接口，就如规则，接受邮件列表、消息对象和元数据字典。然而，与规则不同，handlers可以修改消息。图10.4说明了默认的管道和一组的handlers（为了简单一些handers被省略）。
+![Figure 10.4: Pipeline queue handlers](http://aosabook.org/images/mailman/pipeline.png)
+######Figure 10.4: Pipeline queue handlers
