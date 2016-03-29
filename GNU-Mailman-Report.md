@@ -7,8 +7,9 @@
 ***
 ##文档阅读
 ##前言
-  
-> 原文：GNU Mailman is free software for managing mailing lists. Almost everybody who writes or uses free and open source software has encountered a mailing list.Mailing lists can be discussion-based or announcement-based, with all kinds of variations in between.。。。。。。
+ 
+_原文：_ 
+> GNU Mailman is free software for managing mailing lists. Almost everybody who writes or uses free and open source software has encountered a mailing list.Mailing lists can be discussion-based or announcement-based, with all kinds of variations in between.。。。。。。
   
 _参考：_ 
   
