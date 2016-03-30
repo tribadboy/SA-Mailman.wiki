@@ -39,4 +39,10 @@ Mailman 3，此版本中核心引擎支持关系数据库，能够通过 REST+JS
 
 ***
 ##10.1 报文的解析（The Anatomy of a Message）
+ 
+######一个MIME格式的报文结构
+![一个MIME格式的报文结构](http://aosabook.org/images/mailman/mime.png)
+  
+######该报文的报文对象树
+![该报文的报文对象树](http://aosabook.org/images/mailman/tree.png)
   
