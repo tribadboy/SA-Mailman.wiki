@@ -58,4 +58,4 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
   
 * multipart/related类型
   
-（引述自他人博客，详情请参看[http://blog.csdn.net/spritzdance/article/details/5362220])(http://blog.csdn.net/spritzdance/article/details/5362220)
+（引述自他人博客，详情请参看[http://blog.csdn.net/spritzdance/article/details/5362220](http://blog.csdn.net/spritzdance/article/details/5362220))
