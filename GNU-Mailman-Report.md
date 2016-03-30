@@ -17,6 +17,7 @@ _讨论：_
   
 邮件列表一开始便分为了讨论型(discussion-based)和公告型(announcement-based)。“公告型”：通常由一个管理者向小组中的所有成员发送信息，如电子杂志、新闻邮件等；“讨论型”（讨论组）：所有的成员都可以向组内的其他成员发送信息，其操作过程简单来说就是发一个邮件到小组的公共电子邮件，通过系统处理后，将这封邮件分发给组内所有成员。（参考百度百科）
   
+<br>
 _原文：_
 > This early version came to the attention of the Python community in the mid-'90s, when the center of the Python universe had moved from CWI, a scientific research institute in the Netherlands, to CNRI, the Corporation for National Research Initiatives in Reston, Virginia, USA. 。。。。。。
   
@@ -28,6 +29,7 @@ CWI (Centrum Wiskunde & Informatica, 数学和计算机研究所)。
   
 CNRI （美国全国研究创新联合会 Corporation for National Research Initiatives)。CNRI是罗伯特.卡恩于1986年亲自领导创建的，为美国信息基础设施研究和发展提供指导和资金支持的非赢利组织，同时也执行IETF的秘书处职能。
   
+<br>
 _原文:_
   
 > Many of the original architectural decisions John made have lived on in the code right up until the Mailman 3 branch, and can still be seen in the stable branch. In the sections that follow, I'll describe some of the more problematic design decisions in Mailman 1 and 2, and how we've addressed them in Mailman 3.。。。。。。
@@ -59,3 +61,16 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
 * multipart/related类型
   
 （引述自他人博客，详情请参看[http://blog.csdn.net/spritzdance/article/details/5362220](http://blog.csdn.net/spritzdance/article/details/5362220))
+  
+<br>
+_代码解析：_
+  
+位置： /src/mailman/email/message.py
+  
+    class Message(email.message.Message):
+       def __init__(self):
+          # We need a version number so that we can optimize __setstate__().`
+          self.__version__ = VERSION
+          ......
+          ......
+  
