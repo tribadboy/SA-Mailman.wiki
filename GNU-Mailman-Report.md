@@ -74,3 +74,19 @@ _代码解析：_
           ......
           ......
   
+下述是在源文件中对该类的一个简单介绍
+  
+>"""Standard Mailman message object.
+  
+>
+  
+>This is a subclass of email.message.Message but provides a slightly extended
+  
+>interface which is more convenient for use inside Mailman.  It also supports
+  
+>safe pickle deserialization, even if the email package adds additional Message
+  
+>attributes.
+  
+>"""
+  
