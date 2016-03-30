@@ -35,3 +35,8 @@ _原文:_
 _参考：_
   
 Mailman 3，此版本中核心引擎支持关系数据库，能够通过 REST+JSON API 接口展示其功能。此外，更新了 Web 用户界面后，用户体验更加友好。此版本中需要 Python 3.4 的支持，而 Postorius 和HyperKitty 则只需要 Python 2.7 的支持
+  
+
+***
+##10.1 报文的解析（The Anatomy of a Message）
+  
