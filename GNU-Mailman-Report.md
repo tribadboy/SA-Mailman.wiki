@@ -46,3 +46,16 @@ Mailman 3，此版本中核心引擎支持关系数据库，能够通过 REST+JS
 ######该报文的报文对象树
 ![该报文的报文对象树](http://aosabook.org/images/mailman/tree.png)
   
+_参考：_
+  
+multipart类型:
+  
+MIME邮件中各种不同类型的内容是分段存储的，各个段的排列方式、位置信息都通过Content-Type域的multipart类型来定义。multipart类型主要有三种子类型：mixed、alternative、related。具体格式包括：
+  
+* multipart/mixed类型
+  
+* multipart/alternative类型
+  
+* multipart/related类型
+  
+（引述自他人博客，详情请参看[http://blog.csdn.net/spritzdance/article/details/5362220])(http://blog.csdn.net/spritzdance/article/details/5362220)
