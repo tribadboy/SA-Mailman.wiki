@@ -27,3 +27,11 @@ Python的作者，Guido von Rossum，荷兰人。1982年，Guido从阿姆斯特�
 CWI (Centrum Wiskunde & Informatica, 数学和计算机研究所)。
   
 CNRI （美国全国研究创新联合会 Corporation for National Research Initiatives)。CNRI是罗伯特.卡恩于1986年亲自领导创建的，为美国信息基础设施研究和发展提供指导和资金支持的非赢利组织，同时也执行IETF的秘书处职能。
+  
+_原文:_
+  
+> Many of the original architectural decisions John made have lived on in the code right up until the Mailman 3 branch, and can still be seen in the stable branch. In the sections that follow, I'll describe some of the more problematic design decisions in Mailman 1 and 2, and how we've addressed them in Mailman 3.。。。。。。
+  
+_参考：_
+  
+Mailman 3，此版本中核心引擎支持关系数据库，能够通过 REST+JSON API 接口展示其功能。此外，更新了 Web 用户界面后，用户体验更加友好。此版本中需要 Python 3.4 的支持，而 Postorius 和HyperKitty 则只需要 Python 2.7 的支持
