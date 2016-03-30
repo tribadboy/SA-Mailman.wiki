@@ -11,9 +11,19 @@
 _原文：_ 
 > GNU Mailman is free software for managing mailing lists. Almost everybody who writes or uses free and open source software has encountered a mailing list.Mailing lists can be discussion-based or announcement-based, with all kinds of variations in between.。。。。。。
   
-_参考：_ 
+_讨论：_ 
   
 如其所说，邮件列表的起源可以追溯至1975年，至今约有四十年的历史了。邮件列表是互联网最早的社区形式之一，用于各种群体之间的信息交流和信息发布。在互联网时代的早期，计算机的数量不多，网络条件有限，而正如现在的微信群聊，邮件列表一开始赋予了群体交流与讨论的工具的作用。
   
 邮件列表一开始便分为了讨论型(discussion-based)和公告型(announcement-based)。“公告型”：通常由一个管理者向小组中的所有成员发送信息，如电子杂志、新闻邮件等；“讨论型”（讨论组）：所有的成员都可以向组内的其他成员发送信息，其操作过程简单来说就是发一个邮件到小组的公共电子邮件，通过系统处理后，将这封邮件分发给组内所有成员。（参考百度百科）
   
+_原文：_
+> This early version came to the attention of the Python community in the mid-'90s, when the center of the Python universe had moved from CWI, a scientific research institute in the Netherlands, to CNRI, the Corporation for National Research Initiatives in Reston, Virginia, USA. 。。。。。。
+  
+_参考:_
+  
+Python的作者，Guido von Rossum，荷兰人。1982年，Guido从阿姆斯特丹大学获得了数学和计算机硕士学位。1989年，为了打发圣诞节假期，Guido开始写Python语言的编译/解释器。Python来自Guido所挚爱的电视剧Monty Python's Flying Circus (BBC1960-1970年代播放的室内情景幽默剧，以当时的英国生活为素材)。他希望这个新的叫做Python的语言，能实现他的理念(一种C和shell之间，功能全面，易学易用，可拓展的语言)。
+  
+CWI (Centrum Wiskunde & Informatica, 数学和计算机研究所)。
+  
+CNRI （美国全国研究创新联合会 Corporation for National Research Initiatives)。CNRI是罗伯特.卡恩于1986年亲自领导创建的，为美国信息基础设施研究和发展提供指导和资金支持的非赢利组织，同时也执行IETF的秘书处职能。
