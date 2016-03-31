@@ -90,3 +90,14 @@ _代码解析：_
   
 >"""
   
+<br>
+_分析：_
+  
+由下面的代码（该对象中的一个方法），可以看出电子邮件是可以包含ASCII英文的，照应了文中提到的“电子邮件可以包含ASCII英文，或是任何存在的语言和字符集”。但在使用之前，正如该方法，将表头中的值统一转换成了Unicode形式，该类中部分其他方法也有类似性质。
+  
+    def get(self, name, failobj=None):
+        # Ensure that header values are unicodes.
+        value = email.message.Message.get(self, name, failobj)
+        if isinstance(value, str):
+            return unicode(value, 'ascii')
+        return value
