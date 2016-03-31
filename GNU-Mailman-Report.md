@@ -92,7 +92,7 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
   
 <br>
   
-* 首先说明，从上述链接下载的源代码中导入了大量的python内嵌模块，因此这些模块的代码并不在该文件目录中，本人在安装的python只有少数的内置模块给出了源代码，其余的均在DLL中而无法直接查看。故本人下载了python的源代码便于进行比对分析，采用的版本为python 2.7,下载地址为[https://www.python.org/ftp/python/2.7/](https://www.python.org/ftp/python/2.7/)。
+* 首先说明，从上述链接下载的源代码中导入了大量的python内嵌模块，因此这些模块的代码并不在该文件目录中，本人的python安装包中只有少数的内置模块给出了源代码，其余的均在DLL中而无法直接查看。故本人又下载了python的源代码便于进行比对分析，采用的版本为python 2.7,下载地址为[https://www.python.org/ftp/python/2.7/](https://www.python.org/ftp/python/2.7/)。
   
 <br>
 ### _具体分析：_
@@ -137,3 +137,32 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
         if isinstance(value, str):
             return unicode(value, 'ascii')
         return value
+  
+<br>
+在内嵌模块email.message.Message(Python 2.7)中：
+  
+    def get_params(self, failobj=None, header='content-type', unquote=True):
+            """Return the message's Content-Type parameters, as a list.
+    
+            The elements of the returned list are 2-tuples of key/value pairs, as
+            split on the `=' sign.  The left hand side of the `=' is the key,
+            while the right hand side is the value.  If there is no `=' sign in
+            the parameter the value is the empty string.  The value is as
+            described in the get_param() method.
+    
+            Optional failobj is the object to return if there is no Content-Type
+            header.  Optional header is the header to search instead of
+            Content-Type.  If unquote is True, the value is unquoted.
+            """
+            missing = object()
+            params = self._get_params_preserve(missing, header)
+            if params is missing:
+                return failobj
+            if unquote:
+                return [(k, _unquotevalue(v)) for k, v in params]
+            else:
+                return params
+  
+<br>
+  
+文档中说到“邮件报文是一个简单的对象。它由许多的被称为表头的由冒号分隔的键-值对组成”，这个方法便返回了“键-值”对中的“值”参数，而注释中也说明，当不存在“=”标志时，返回None。除此之外，该模块中还包含了param的set、get、del方法。
