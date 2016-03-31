@@ -8,20 +8,20 @@
 ##文档阅读
 ##前言
  
-_原文：_ 
+### _原文：_ 
 > GNU Mailman is free software for managing mailing lists. Almost everybody who writes or uses free and open source software has encountered a mailing list.Mailing lists can be discussion-based or announcement-based, with all kinds of variations in between.。。。。。。
   
-_讨论：_ 
+### _讨论：_ 
   
 如其所说，邮件列表的起源可以追溯至1975年，至今约有四十年的历史了。邮件列表是互联网最早的社区形式之一，用于各种群体之间的信息交流和信息发布。在互联网时代的早期，计算机的数量不多，网络条件有限，而正如现在的微信群聊，邮件列表一开始赋予了群体交流与讨论的工具的作用。
   
 邮件列表一开始便分为了讨论型(discussion-based)和公告型(announcement-based)。“公告型”：通常由一个管理者向小组中的所有成员发送信息，如电子杂志、新闻邮件等；“讨论型”（讨论组）：所有的成员都可以向组内的其他成员发送信息，其操作过程简单来说就是发一个邮件到小组的公共电子邮件，通过系统处理后，将这封邮件分发给组内所有成员。（参考百度百科）
   
 <br>
-_原文：_
+### _原文：_
 > This early version came to the attention of the Python community in the mid-'90s, when the center of the Python universe had moved from CWI, a scientific research institute in the Netherlands, to CNRI, the Corporation for National Research Initiatives in Reston, Virginia, USA. 。。。。。。
   
-_参考:_
+### _参考:_
   
 Python的作者，Guido von Rossum，荷兰人。1982年，Guido从阿姆斯特丹大学获得了数学和计算机硕士学位。1989年，为了打发圣诞节假期，Guido开始写Python语言的编译/解释器。Python来自Guido所挚爱的电视剧Monty Python's Flying Circus (BBC1960-1970年代播放的室内情景幽默剧，以当时的英国生活为素材)。他希望这个新的叫做Python的语言，能实现他的理念(一种C和shell之间，功能全面，易学易用，可拓展的语言)。
   
@@ -30,11 +30,11 @@ CWI (Centrum Wiskunde & Informatica, 数学和计算机研究所)。
 CNRI （美国全国研究创新联合会 Corporation for National Research Initiatives)。CNRI是罗伯特.卡恩于1986年亲自领导创建的，为美国信息基础设施研究和发展提供指导和资金支持的非赢利组织，同时也执行IETF的秘书处职能。
   
 <br>
-_原文:_
+### _原文:_
   
 > Many of the original architectural decisions John made have lived on in the code right up until the Mailman 3 branch, and can still be seen in the stable branch. In the sections that follow, I'll describe some of the more problematic design decisions in Mailman 1 and 2, and how we've addressed them in Mailman 3.。。。。。。
   
-_参考：_
+### _参考：_
   
 Mailman 3，此版本中核心引擎支持关系数据库，能够通过 REST+JSON API 接口展示其功能。此外，更新了 Web 用户界面后，用户体验更加友好。此版本中需要 Python 3.4 的支持，而 Postorius 和HyperKitty 则只需要 Python 2.7 的支持
   
@@ -48,7 +48,7 @@ Mailman 3，此版本中核心引擎支持关系数据库，能够通过 REST+JS
 ######该报文的报文对象树
 ![该报文的报文对象树](http://aosabook.org/images/mailman/tree.png)
   
-_参考：_
+### _参考：_
   
 multipart类型:
   
@@ -63,7 +63,7 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
 （引述自他人博客，详情请参看[http://blog.csdn.net/spritzdance/article/details/5362220](http://blog.csdn.net/spritzdance/article/details/5362220))
   
 <br>
-_代码解析：_
+### _代码解析：_
   
 位置： /src/mailman/email/message.py
   
@@ -94,7 +94,8 @@ _代码解析：_
   
 * 首先说明，从上述链接下载的源代码中导入了大量的python内嵌模块，因此这些模块的代码并不在该文件目录中，本人在安装的python只有少数的内置模块给出了源代码，其余的均在DLL中而无法直接查看。故本人下载了python的源代码便于进行比对分析，采用的版本为python2.70,下载地址为[https://www.python.org/ftp/python/2.7/](https://www.python.org/ftp/python/2.7/)。
   
-_具体分析：_
+<br>
+### _具体分析：_
   
 由下面的代码（该对象中的一个方法），可以看出电子邮件是可以包含ASCII英文的，照应了文中提到的“电子邮件可以包含ASCII英文，或是任何存在的语言和字符集”。但在使用之前，正如该方法，将表头中的值统一转换成了Unicode形式，该类中部分其他方法也有类似性质。
   
