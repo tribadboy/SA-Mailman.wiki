@@ -6,6 +6,8 @@
 ######简介：一个用来管理电子邮件讨论和邮件列表的软件,可与Web项目集成,轻松管理邮件的订阅账号,内置归档、自动转发处理、内容过滤、 摘要传送、反垃圾过滤器等功能.
 ***
 ##文档阅读
+***
+
 ##前言
  
 ### _原文：_ 
@@ -166,3 +168,15 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
 <br>
   
 文档中说到“邮件报文是一个简单的对象。它由许多的被称为表头的由冒号分隔的键-值对组成”，这个方法便返回了“键-值”对中的“值”参数，而注释中也说明，当不存在“=”标志时，返回None。除此之外，该模块中还包含了param的set、get、del方法。
+  
+<br>
+### _原文：_ 
+> Along the way, Mailman pickles) the message object tree for quick storage to, and reconstruction from, the file system. Pickles are a Python technology for serializing any Python object, including all its subobjects, to a byte stream, and it's perfectly suited to optimizing the handling of email message object trees. Unpickling is deserializing this byte stream back into a live object.。。。。。。
+  
+### _参考：_ 
+  
+10.1节的最后提到了Pickle（腌制）技术。简单说：在Python中如果我们有一些对象需要持久性存储，并且不丢失我们这个对象的类型与数据，我们则需要将这些对象进行序列化，序列化之后，需要使用的时候，我们再恢复为原来的数据。序列化的这种过程，我们称其为pickle （腌制）。恢复的过程称为反的pickle。（摘自博客[http://blog.csdn.net/feimengjuan/article/details/50373313](http://blog.csdn.net/feimengjuan/article/details/50373313))
+  
+  
+***
+##10.2 邮件列表（The Mailing List）
