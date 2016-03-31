@@ -97,7 +97,39 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
 <br>
 ### _具体分析：_
   
-由下面的代码（该对象中的一个方法），可以看出电子邮件是可以包含ASCII英文的，照应了文中提到的“电子邮件可以包含ASCII英文，或是任何存在的语言和字符集”。但在使用之前，正如该方法，将表头中的值统一转换成了Unicode形式，该类中部分其他方法也有类似性质。
+参看Message的基类内嵌模块email.message.Message代码（python2.7）：
+  
+    class Message:
+        """Basic message object.
+    
+        A message object is defined as something that has a bunch of RFC 2822
+        headers and a payload.  It may optionally have an envelope header
+        (a.k.a. Unix-From or From_ header).  If the message is a container (i.e. a
+        multipart or a message/rfc822), then the payload is a list of Message
+        objects, otherwise it is a string.
+    
+        Message objects implement part of the `mapping' interface, which assumes
+        there is exactly one occurrance of the header per message.  Some headers
+        do in fact appear multiple times (e.g. Received) and for those headers,
+        you must use the explicit API to set or get all the headers.  Not all of
+        the mapping methods are implemented.
+        """
+        def __init__(self):
+            self._headers = []
+            self._unixfrom = None
+            self._payload = None
+            self._charset = None
+            # Defaults for multipart messages
+            self.preamble = self.epilogue = None
+            self.defects = []
+            # Default content type
+            self._default_type = 'text/plain'
+            ......
+<br>
+  
+根据文档的描述，再查看上述初始化方法，便可以清晰地知道一个Message对象的大致组成部分。包括了表头_headers,如果该报文是一个容器（multipart container），那么payload便代表报文对象组成的列表。默认内容类型为'text/plain'，由上面的图示我们知道还有multipart/alternative、audio/mp3等格式。_charset表示了具体的字符集合，表明这个字符集合并不限定于某种编码（看下述内容）。
+
+由下面的代码（该Mailman中的Message对象中的一个方法），可以看出电子邮件是可以包含ASCII英文的，照应了文中提到的“电子邮件可以包含ASCII英文，或是任何存在的语言和字符集”。但在使用之前，正如该方法，将表头中的值统一转换成了Unicode形式，该类中部分其他方法也有类似性质。
   
     def get(self, name, failobj=None):
         # Ensure that header values are unicodes.
