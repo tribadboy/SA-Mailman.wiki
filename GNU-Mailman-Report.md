@@ -92,7 +92,7 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
   
 <br>
   
-* 首先说明，从上述链接下载的源代码中导入了大量的python内嵌模块，因此这些模块的代码并不在该文件目录中，本人在安装的python只有少数的内置模块给出了源代码，其余的均在DLL中而无法直接查看。故本人下载了python的源代码便于进行比对分析，采用的版本为python2.70,下载地址为[https://www.python.org/ftp/python/2.7/](https://www.python.org/ftp/python/2.7/)。
+* 首先说明，从上述链接下载的源代码中导入了大量的python内嵌模块，因此这些模块的代码并不在该文件目录中，本人在安装的python只有少数的内置模块给出了源代码，其余的均在DLL中而无法直接查看。故本人下载了python的源代码便于进行比对分析，采用的版本为python 2.7,下载地址为[https://www.python.org/ftp/python/2.7/](https://www.python.org/ftp/python/2.7/)。
   
 <br>
 ### _具体分析：_
