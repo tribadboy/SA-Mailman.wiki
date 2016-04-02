@@ -182,3 +182,44 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
   
 ***
 ##10.2 邮件列表（The Mailing List）
+  
+### _原文：_ 
+> The mailing list is obviously another core object in the Mailman system, and most of the operations in Mailman are mailing list-centric。。。。。。
+  
+### _参考：_ 
+  
+翻看源代码，发现的确有很多类或方法以邮件列表作为参数（Mailing List）。如src\mailman\app\membership.py中：
+    
+    def add_member(mlist, email, display_name, password, delivery_mode, language,
+               role=MemberRole.member):
+    
+    def delete_member(mlist, email, admin_notif=None, userack=None):
+  
+可以看到，对于处理邮件列表中的membership的相关方法，显然是需要将邮件列表作为参数的（上文代码中的参数mlist）。而在src\mailman\archiving\mailarchive.py中：
+  
+    class MailArchive:
+    """Public archiver at the Mail-Archive.com.
+
+    Messages get archived at http://go.mail-archive.com.
+    """
+
+    name = 'mail-archive'
+
+    @staticmethod
+    def list_url(mlist):
+        """See `IArchiver`."""
+        if mlist.archive_private:
+            return None
+        return urljoin(config.archiver.mail_archive.base_url,
+                       quote(mlist.posting_address))
+
+    @staticmethod
+    def permalink(mlist, msg):
+        """See `IArchiver`."""
+    ......
+    ......
+  
+可以看到，与存档相关的模块mailarchive.py，其主要类MailArchive的许多方法也是需要MailingList作为参数的，文中也提到了，“每个邮件列表都有其自己的存档”。
+  
+
+
