@@ -198,28 +198,78 @@ MIME邮件中各种不同类型的内容是分段存储的，各个段的排列�
 可以看到，对于处理邮件列表中的membership的相关方法，显然是需要将邮件列表作为参数的（上文代码中的参数mlist）。而在src\mailman\archiving\mailarchive.py中：
   
     class MailArchive:
-    """Public archiver at the Mail-Archive.com.
-
-    Messages get archived at http://go.mail-archive.com.
-    """
-
-    name = 'mail-archive'
-
-    @staticmethod
-    def list_url(mlist):
-        """See `IArchiver`."""
-        if mlist.archive_private:
-            return None
-        return urljoin(config.archiver.mail_archive.base_url,
-                       quote(mlist.posting_address))
-
-    @staticmethod
-    def permalink(mlist, msg):
-        """See `IArchiver`."""
-    ......
-    ......
+        """Public archiver at the Mail-Archive.com.
+    
+        Messages get archived at http://go.mail-archive.com.
+        """
+    
+        name = 'mail-archive'
+    
+        @staticmethod
+        def list_url(mlist):
+            """See `IArchiver`."""
+            if mlist.archive_private:
+                return None
+            return urljoin(config.archiver.mail_archive.base_url,
+                           quote(mlist.posting_address))
+    
+        @staticmethod
+        def permalink(mlist, msg):
+            """See `IArchiver`."""
+        ......
+        ......
   
 可以看到，与存档相关的模块mailarchive.py，其主要类MailArchive的许多方法也是需要MailingList作为参数的，文中也提到了，“每个邮件列表都有其自己的存档”。
   
+<br>
+### _原文：_ 
+> For these reasons, Mailman 3 stores all of its data in a SQL database. By default SQLite3 is used, though this is easily changed since Mailman 3 uses the Object Relational Mapper called Storm, which supports a wide variety of databases. PostgreSQL support was added with just a few lines of code, and a site administrator can enable it by changing one configuration variable.。。。。。。
+  
+### _参考：_ 
+  
+在Mailman 3中，有关数据库的源文件均在src\mailman\database\目录之中，其中包括了base.py、modol.py、postgresql.py、sqlite.py、transaction.py等内容。在base.py中：
+  
+    class StormBaseDatabase:
+        ""The database base class for use with the Storm ORM.
+    
+        Use this as a base class for your DB-specific derived classes.
+        """
 
+        # Tag used to distinguish the database being used.  Override this in base
+        # classes.
+        TAG = ''
+    
+        def __init__(self):
+            self.url = None
+            self.store = None
+        。。。。。。
+  
+可以看出，数据库基类使用了“Storm ORM”（object relationship map），其标记为空的字符串‘’，而文档中提到的SQLite 3与PostgreSQL也均都是实现。
+  
+SQLite 3:
+   
+    class SQLiteDatabase(StormBaseDatabase):
+        """Database class for SQLite."""
+    
+        TAG = 'sqlite'
+    
+        def _database_exists(self, store):
+        ......
+  
+<br>
+PostgreSQL:
+    
+    class PostgreSQLDatabase(StormBaseDatabase):
+        """Database class for PostgreSQL."""
+    
+        TAG = 'postgres'
+    
+        def _database_exists(self, store):
+        ......
+  
+可以看出，SQLite 3和PostgreSQL均是以StormBaseDatabase类作为基类，通过修改相关属性或扩充一些方法，（如TAG标记分别设置为‘sqlite’和‘postgres’）来实现代表某种特定数据库的类型。在实际使用时，网站管理员可以通过修改一些配置参数来启用某种数据库。
+  
+在Mailman 2中，采用mixin类（混入类）来实现多个功能（使用混入类可以实现多继承，可以有效避免“菱形继承”带来的部分问题，如重复继承）。所有mixin属性都需要被pickled和unpickled，而邮件列表的状态均写在文件config.pck之中，这就导致了一些问题。不同进程对该文件的访问需要锁来控制；每个邮件列表通常像个“仓库”，往往需要跨越多个仓库才可以对想要的邮件列表进行操作，这使其效率不高并且有些许不变。而在Mailman 3中，使用了SQL数据库进行数据存储，尤其以邮件列表为主，数据库的使用不仅提高了效率，而且避免了之前的一些问题。（详情请参看文档）
+  
 
+  
