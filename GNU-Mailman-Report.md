@@ -281,5 +281,65 @@ PostgreSQL:
 > Messages flow through the system by way of a set of independent processes called runners......there are now a few runners which are simply independent, long-running processes that perform a specific task and are managed by a master process; more on that later.When a runner does manage files in a directory, it is called a queue runner......
   
 ### _参考：_ 
-
+  
+Runners是Mailman中一组独立的进程。在一个主进程中管理所有runner，每个runner负责一个具体的相对细小的工作。Queue runners则指的是在目录中管理其文件的那些runners。查阅源代码，src\mailman\core\runners.py  (core中包含了多数核心数据结构的实现模块）:
+  
+    class Runner:
+        intercept_signals = True
+    
+        def __init__(self, name, slice=None):
+            """Create a runner.
+    
+            :param slice: The slice number for this runner.  This is passed
+                directly to the underlying `ISwitchboard` object.  This is ignored
+                for runners that don't manage a queue.
+            :type slice: int or None
+            """
+            # Grab the configuration section.
+            self.name = name
+            section = getattr(config, 'runner.' + name)
+            substitutions = config.paths
+            substitutions['name'] = name
+            self.queue_directory = expand(section.path, substitutions)
+            numslices = int(section.instances)
+            self.switchboard = Switchboard(
+                name, self.queue_directory, slice, numslices, True)
+            self.sleep_time = as_timedelta(section.sleep_time)
+            # sleep_time is a timedelta; turn it into a float for time.sleep().
+            self.sleep_float = (86400 * self.sleep_time.days +
+                                self.sleep_time.seconds +
+                                self.sleep_time.microseconds / 1.0e6)
+            self.max_restarts = int(section.max_restarts)
+            self.start = as_boolean(section.start)
+            self._stop = False
+        ......
+        
+        def stop(self):
+            """See `IRunner`."""
+            self._stop = True
+    
+        def run(self):
+            """See `IRunner`."""
+            # Start the main loop for this runner.
+            try:
+                while True:
+                    # Once through the loop that processes all the files in the
+                    # queue directory.
+                    filecnt = self._one_iteration()
+                    # Do the periodic work for the subclass.
+                    self._do_periodic()
+                    # If the stop flag is set, we're done.
+                    if self._stop:
+                        break
+                    # Give the runner an opportunity to snooze for a while, but
+                    # pass it the file count so it can decide whether to do more
+                    # work now or not.
+                    self._snooze(filecnt)
+            except KeyboardInterrupt:
+                pass
+            finally:
+                self._clean_up()
+      ......
    
+<br>
+  
