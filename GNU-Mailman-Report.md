@@ -277,5 +277,9 @@ PostgreSQL:
 ***
 ##10.3 Runners
   
+### _原文：_ 
+> Messages flow through the system by way of a set of independent processes called runners......there are now a few runners which are simply independent, long-running processes that perform a specific task and are managed by a master process; more on that later.When a runner does manage files in a directory, it is called a queue runner......
+  
+### _参考：_ 
 
    
