@@ -428,7 +428,38 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
 
 ### _分析：_
   
-上述代码给出了不同信号的加工处理过程。 
+上述代码给出了不同信号的加工处理过程。 大体解决过程为，当遇到某种中断信号时，执行特定的信号处理（xxx handler）。先将进程的循环停止（loop.stop()),然后将进程循环的状态修改为特定的信号状态（loop.status = singal.XXXX)，再输出相应的调试信息（log.info('xxxx'))，最后调用具体的执行过程。
+  
+由文档可知，有一个master主进程控制器所有的runners。master可以根据配置文件fork（）和exec（）所有的runners，并跟踪每个子进程的标识，查看信号及退出代码。master处于一个无限的循环中，当子进程退出时堵塞，退出的信号便是上述提到的那些信号（signal）。master的相关源代码在src\mailman\bin\master.py中：
+  
+    def main():
+        """Main process."""
+    
+        options = ScriptOptions()
+        options.initialize()
+        # Acquire the master lock, exiting if we can't.  We'll let the caller
+        # handle any clean up or lock breaking.  No `with` statement here because
+        # Lock's constructor doesn't support a timeout.
+        lock = acquire_lock(options.options.force)
+        try:
+            with open(config.PID_FILE, 'w') as fp:
+                print >> fp, os.getpid()
+            loop = Loop(lock, options.options.restartable, options.options.config)
+            loop.install_signal_handlers()
+            try:
+                loop.start_runners(options.options.runners)
+                loop.loop()
+            finally:
+                loop.cleanup()
+                os.remove(config.PID_FILE)
+        finally:
+            lock.unlock()
+  
+### _分析：_
+  
+文档中也提到了，为了确保同一时刻仅有一个master运行，master会获得一个全时锁，恰对应代码'lock = acquire_lock(options.options.force)'。然后实例化主循环类Loop，安装所有的信号处理器，'loop.install_signal_handlers()'，在启动相应的runners，并执行主循环过程。
+
+
 
 
   
