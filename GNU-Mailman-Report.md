@@ -544,6 +544,94 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
 ***
 ##10.5 规则、环节和链   （Rules, Links, and Chains）
   
+![示例图](https://camo.githubusercontent.com/c4de36cb554ed92a306d2b050bbd357fba9d5fe7/687474703a2f2f616f7361626f6f6b2e6f72672f696d616765732f6d61696c6d616e2f636861696e732e706e67)
+  
+参看源代码，link与chain的基类定义均在src\mailman\chains\base.py中：
+  
+    class Link:
+        """A chain link."""
+    
+        def __init__(self, rule, action=None, chain=None, function=None):
+            self.rule = rule
+            self.action = (LinkAction.defer if action is None else action)
+            self.chain = chain
+            self.function = function
+    
+        def __repr__(self):
+            message = '<Link "if {0.rule.name} then {0.action} '
+            if self.chain is None and self.function is not None:
+                message += '{0.function}()'
+            elif self.chain is not None and self.function is None:
+                message += '{0.chain.name}'
+            elif self.chain is None and self.function is None:
+                pass
+            else:
+                message += '{0.chain.name} {0.function}()'
+            message += '">'
+            return message.format(self)
+  
+可以看出，Link的初始化伴随着确定相应的动作、函数、链和规则。link构成chain。当与之相关的规则匹配时，执行相应动作并link到一个新的部分；当规则不匹配时，又会执行其他的动作，并link到另一个部分。如上图显示，来自LMTP runner的输入报文，当规则匹配时，实心箭头指示消息流，而在规则不匹配时，点线箭头指示消息流。在__repr__方法中，根据链和函数的对应情况，对message报文的格式进行修改。
+  
+    class Chain:
+        """Generic chain base class."""
+    
+        def __init__(self, name, description):
+            assert name not in config.chains, (
+                'Duplicate chain name: {0}'.format(name))
+            self.name = name
+            self.description = description
+            self._links = []
+    
+        def append_link(self, link):
+            """See `IMutableChain`."""
+            self._links.append(link)
+    
+        def flush(self):
+            """See `IMutableChain`."""
+            self._links = []
+    
+        def get_links(self, mlist, msg, msgdata):
+            """See `IChain`."""
+            return iter(ChainIterator(self))
+    
+        def get_iterator(self):
+            """Return an iterator over the links."""
+            # We do it this way in order to preserve a separation of interfaces,
+            # and allows .get_links() to be overridden.
+            for link in self._links:
+                yield link
+  
+上述代码是Chain的基类，可以看出每个Chain对象都包含了名字、描述以及一个links[]链表，这也代表了每个chain都由多个link组成。方法append_link()可以向该链中添加link；flush（）可以使内置的link清空；get_links()可以获得link的迭代器，便于对每个link进行操作。关于rule的代码在src\mailman\rules\中。
+  
+文档中对上面的图进行了简单解释，说到“虚线箭头的转换是无条件的，不管是否匹配”。其实，这在代码中便是确定的返回值。当返回值需要进行计算时，true与false的两种结果就可以分别代表规则的匹配和不匹配，也即图中的“实线”转换和“点实线”转换；当返回值为一个确定值时，便是代表无条件的转换，也即“虚线”转换。
+  
+如图中规则any和truth，其源代码：
+  
+    class Any:
+        """Look for any previous rule match."""
+
+        name = 'any'
+        description = _('Look for any previous rule hit.')
+        record = False
+    
+        def check(self, mlist, msg, msgdata):
+            """See `IRule`."""
+            return len(msgdata.get('rule_hits', [])) > 0
+  
+    class Truth:
+        """Look for any previous rule match."""
+    
+        name = 'truth'
+        description = _('A rule which always matches.')
+        record = False
+    
+        def check(self, mlist, msg, msgdata):
+            """See `IRule`."""
+            return True
+
+
+  
+
 
 
 
