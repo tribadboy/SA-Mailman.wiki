@@ -638,6 +638,54 @@ any规则在图中有两种跳转，规则匹配时跳转到moderation，不匹�
   
 ***
 ##10.6   Handlers 和 Pipelines
+  
+![]示例图(https://camo.githubusercontent.com/2536f0fb7df8b44e15f03b0b2308027fb11f0df2/687474703a2f2f616f7361626f6f6b2e6f72672f696d616765732f6d61696c6d616e2f706970656c696e652e706e67)
+  
+### _讨论：_
+  
+报文经过了链和规则后，有些会进入“accept chain”，然后进入pipeline queue（详情请见10.5中的示例图），这些邮件是最终需要发送的邮件。但这些邮件不能直接发送的，需要被加工处理，才能最终交付给收件人。这些加工过程便用到了handlers和pipelines。与rules不同的是，handlers的顺序并不十分重要，报文往往需要流过管道中的所有handlers。有关handlers的源代码在src\mailman\handlers\中，如to_digest.py:
+  
+    class ToDigest:
+        """Add the message to the digest, possibly sending it."""
+
+        name = 'to-digest'
+        description = _('Add the message to the digest, possibly sending it.')
+    
+        def process(self, mlist, msg, msgdata):
+            """See `IHandler`."""
+            # Short circuit for non-digestable messages.
+            if not mlist.digestable or msgdata.get('isdigest'):
+                return
+            # Open the mailbox that will be used to collect the current digest.
+            mailbox_path = os.path.join(mlist.data_path, 'digest.mmdf')
+            # Lock the mailbox and append the message.
+            with Mailbox(mailbox_path, create=True) as mbox:
+                mbox.add(msg)
+            size = os.path.getsize(mailbox_path)
+            if size >= mlist.digest_size_threshold * 1024.0:
+                # The digest is ready to send.  Because we don't want to hold up
+                # this process with crafting the digest, we're going to move the
+                # digest file to a safe place, then craft a fake message for the
+                # DigestRunner as a trigger for it to build and send the digest.
+                mailbox_dest = os.path.join(
+                    mlist.data_path,
+                    'digest.{0.volume}.{0.next_digest_number}.mmdf'.format(mlist))
+                volume = mlist.volume
+                digest_number = mlist.next_digest_number
+                bump_digest_number_and_volume(mlist)
+                os.rename(mailbox_path, mailbox_dest)
+                config.switchboards['digest'].enqueue(
+                    Message(),
+                    listname=mlist.fqdn_listname,
+                    digest_path=mailbox_dest,
+                    volume=volume,
+                    digest_number=digest_number)
+              ......
+  
+ToDigest这个handler的作用便是将一个报文添加到摘要队列之中，便于提供消息的摘要副本。其处理过程如下：首先检查邮件列表是否是可摘要的（digestable）或者其元数据中是否有‘isdigest’项，若其不可摘要或已经被摘要过（含有'isdigest'）时，直接返回，结束处理过程。稍后打开邮箱，将其锁定并加入相应报文，通过比较size的大小检查digest摘要是否已经被发送。最后再config.switchboards中将digest这项入队。
+  
+
+  
 
 
   
