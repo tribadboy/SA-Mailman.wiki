@@ -705,7 +705,7 @@ ToDigest这个handler的作用便是将一个报文添加到摘要队列之中�
   
 ### _分析：_ 
   
-可以看出，ToArchive的代码与ToDigest比较相似，具体的处理过程也是先检查该报文是否可归档、并且是否已经归档，并有一些具体的检查方式。最后都是'config.switchboards['archive'].enqueue(......)'，在config的switchboards['archive']将该项入队，也即将报文发送至归档队列。config的switchboards列表包含了具体的入队对象，‘digest’项负责摘要；‘archive’项负责归档；‘out’项负责将消息发送至输出队列；‘nntp’项负责将消息发送至输出消息队列。详情请参看同目录下的to_outgoing.py和to_usenet.py。有关pipeline的内容上文有简单介绍，在这不再多述。
+可以看出，ToArchive的代码与ToDigest比较相似，具体的处理过程也是先检查该报文是否可归档、并且是否已经归档，并有一些具体的检查方式。最后都是'config.switchboards['archive'].enqueue(......)'，在config的switchboards['archive']将该项入队，也即将报文发送至归档队列。config的switchboards[]列表包含了具体的入队对象，‘digest’项负责摘要；‘archive’项负责归档；‘out’项负责将消息发送至输出队列；‘nntp’项负责将消息发送至输出消息队列。详情请参看同目录下的to_outgoing.py和to_usenet.py。有关pipeline的内容上文有简单介绍，在这不再多述。
   
   
 ***
@@ -745,6 +745,8 @@ VERP（Variable Envelope Return Path），是一种使邮件列表明确收件�
                 return sender
           ......
   
+### _分析：_ 
+  
 最终的目的是获取收件人的地址，如果要发送的报文的元数据中没有verp项，则建立收件人的元数据列表，并为VERP编码收件人的相应地址。如果收件人的域名是无效的，则无法发送报文，输出调试信息。最终返回verp格式的编码，其中涵盖了发送人的邮箱、收件人的邮箱以及收件人的域名。
   
   
@@ -779,6 +781,8 @@ rest相关的代码在src\mailman\rest\目录之中。（ps：具体内容请参
         def __contains__(code):
 
         def clear():
+  
+### _分析：_ 
   
 这是一个语言管理的接口实现，仅包含方法与属性的声明。可以看出，最基本的add（......)方法，可以加入某种编码、字符集合相关描述，字符集可以使ascII、utf-8等，而描述可以是任何一种语言，最终该方法会返回一个语言对象。get（）方法可以返回相关语言的2字母语言代码，而clear（）方法可以移除所有的语言代码映射。
   
