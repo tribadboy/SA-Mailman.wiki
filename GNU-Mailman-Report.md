@@ -378,3 +378,57 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
   
 可以看出，pipeline作为一个runner进程，拥有__dispose方法，以邮件列表、报文、元数据和自身为参数，通过管道处理报文消息。管道使用了邮件列表提供的管道，且返回false，不再保持这个报文队列。
   
+<br>
+***
+##10.3 The Master Runner
+  
+### _原文：_ 
+> When a child does exit, the master looks at both the exit code and the signal that killed the subprocess. Each runner process installs a number of signal handlers with the following semantics:.......
+  
+### _参考：_ 
+  
+在源代码src\mailman\bin\runner.py中，给出了一些有关runner处理过程的方法，包括了信号的加工处理：
+  
+    def set_signals(loop):
+        """Set up the signal handlers.
+    
+        Signals caught are: SIGTERM, SIGINT, SIGUSR1 and SIGHUP.  The latter is
+        used to re-open the log files.  SIGTERM and SIGINT are treated exactly the
+        same -- they cause the runner to exit with no restart from the master.
+        SIGUSR1 also causes the runner to exit, but the master watcher will
+        restart it in that case.
+    
+        :param loop: A runner instance.
+        :type loop: `IRunner`
+        """
+        def sigterm_handler(signum, frame):
+            # Exit the runner cleanly
+            loop.stop()
+            loop.status = signal.SIGTERM
+            log.info('%s runner caught SIGTERM.  Stopping.', loop.name())
+        signal.signal(signal.SIGTERM, sigterm_handler)
+        def sigint_handler(signum, frame):
+            # Exit the runner cleanly
+            loop.stop()
+            loop.status = signal.SIGINT
+            log.info('%s runner caught SIGINT.  Stopping.', loop.name())
+        signal.signal(signal.SIGINT, sigint_handler)
+        def sigusr1_handler(signum, frame):
+            # Exit the runner cleanly
+            loop.stop()
+            loop.status = signal.SIGUSR1
+            log.info('%s runner caught SIGUSR1.  Stopping.', loop.name())
+        signal.signal(signal.SIGUSR1, sigusr1_handler)
+        # SIGHUP just tells us to rotate our log files.
+        def sighup_handler(signum, frame):
+            reopen()
+            log.info('%s runner caught SIGHUP.  Reopening logs.', loop.name())
+        signal.signal(signal.SIGHUP, sighup_handler)
+  
+
+### _分析：_
+  
+上述代码给出了不同信号的加工处理过程。 
+
+
+  
