@@ -701,7 +701,7 @@ ToDigest这个handler的作用便是将一个报文添加到摘要队列之中�
   
   
 ***
-##10.7   VERP
+##10.7   VERP  && 10.8 REST
   
 VERP（Variable Envelope Return Path），是一种使邮件列表明确收件人地址的技术。具体的源代码位置在src\mailman\mta\verp.py:
   
@@ -737,12 +737,18 @@ VERP（Variable Envelope Return Path），是一种使邮件列表明确收件�
                 return sender
           ......
   
-最终的目的是获取收件人的地址，如果要发送的报文的元数据中没有verp项，则建立收件人的元数据列表，并为VERP编码收件人的相应地址。如果收件人的域名是无效的，则无法发送报文，输出调试信息。最终返回verp格式的编码，其中涵盖了发送人的邮箱、收件人的邮箱以及收件人的域名。（请参看文档和源代码，这一节的内容其实我也没咋看懂）
+最终的目的是获取收件人的地址，如果要发送的报文的元数据中没有verp项，则建立收件人的元数据列表，并为VERP编码收件人的相应地址。如果收件人的域名是无效的，则无法发送报文，输出调试信息。最终返回verp格式的编码，其中涵盖了发送人的邮箱、收件人的邮箱以及收件人的域名。
   
   
-***
-##10.8   REST
-
+### _原文：_ 
+  
+> Mailman 3 has adopted the Representational State Transfer (REST) model for external administrative control. REST is based on HTTP, and Mailman's default object representation is JSON. These protocols are ubiquitous and well-supported in a large variety of programming languages and environments, making it fairly easy to integrate Mailman with third party systems.。。。。。。
+  
+### _参考：_
+  
+REST即表述性状态传递（英文：Representational State Transfer，简称REST）是Roy Fielding博士在2000年他的博士论文中提出来的一种软件架构风格。它是一种针对网络应用的设计和开发方式，可以降低开发的复杂性，提高系统的可伸缩性。REST 定义了一组体系架构原则，您可以根据这些原则设计以系统资源为中心的 Web 服务，包括使用不同语言编写的客户端如何通过 HTTP 处理和传输资源状态。 如果考虑使用它的 Web 服务的数量，REST 近年来已经成为最主要的 Web 服务设计模式。 事实上，REST 对 Web 的影响非常大，由于其使用相当方便，已经普遍地取代了基于 SOAP 和 WSDL 的接口设计。（摘自百度百科![地址](http://baike.baidu.com/link?url=vwt4hyTKEkx6_8CIVqCNWbhwHBYeoUrHb8ciaVGH9UsUwz38b7wimiSTkTxodSCr7ts_ElrLW7cxS8dnHVzHIo61MROdyi0OA9rGcEfdtBW))
+  
+具体内容请参看文档和源代码，老实说，这两节节的内容其实我也没咋看懂。
 
 
 
