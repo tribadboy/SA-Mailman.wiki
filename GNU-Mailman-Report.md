@@ -349,4 +349,11 @@ Runners是Mailman中一组独立的进程。在一个主进程中管理所有run
   
 * self.queue_directory，这也体现了文档中的“Each queue runner is responsible for a single directory, i.e., its queue.”，每个队列runner都负责一个单独的目录，也即它自己的runner；
   
-* self.switchboard
+* self.switchboard,提供一个接口负责核心数据的入队和出队，每个队列目录都有一个switchboard，因此其存在于每个queue runner中。
+  
+* self.sleeptime, runner工作时作为一个进程，因此需要进程间的切换，sleeptime决定了进程的睡眠时间。
+  
+* self.stop, 进程是否暂停的标志。
+  
+stop（）方法将stop标志置为true，而在run（）方法中执行进程的主循环。可以看到，在进行基本的操作外，stop标志决定了何时推出主循环，而来自键盘的中断信号也可以使其跳过主循环所在的try代码组。
+  
