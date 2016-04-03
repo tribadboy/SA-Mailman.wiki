@@ -748,7 +748,7 @@ VERP（Variable Envelope Return Path），是一种使邮件列表明确收件�
   
 REST即表述性状态传递（英文：Representational State Transfer，简称REST）是Roy Fielding博士在2000年他的博士论文中提出来的一种软件架构风格。它是一种针对网络应用的设计和开发方式，可以降低开发的复杂性，提高系统的可伸缩性。REST 定义了一组体系架构原则，您可以根据这些原则设计以系统资源为中心的 Web 服务，包括使用不同语言编写的客户端如何通过 HTTP 处理和传输资源状态。 如果考虑使用它的 Web 服务的数量，REST 近年来已经成为最主要的 Web 服务设计模式。 事实上，REST 对 Web 的影响非常大，由于其使用相当方便，已经普遍地取代了基于 SOAP 和 WSDL 的接口设计。（摘自百度百科[地址](http://baike.baidu.com/link?url=vwt4hyTKEkx6_8CIVqCNWbhwHBYeoUrHb8ciaVGH9UsUwz38b7wimiSTkTxodSCr7ts_ElrLW7cxS8dnHVzHIo61MROdyi0OA9rGcEfdtBW))
   
-具体内容请参看文档和源代码，老实说，这两节节的内容其实我也不太明白。
+rest相关的代码在src\mailman\rest\目录之中。（ps：具体内容请参看文档和源代码，老实说，这两节的内容其实我也不太明白。）
 
 
 
