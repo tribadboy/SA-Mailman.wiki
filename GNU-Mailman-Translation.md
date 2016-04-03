@@ -193,7 +193,7 @@ VERP代表可变信封返回路径([Variable Envelope Return Path](http://cr.yp.
    
 当时有大量的技术允许这一点，并且事实上，Mailman在Launchpad上的集成是基于XMLRPC的。但是XMLRPC有一些问题使其产生了一个并不理想的协议。
    
-Mailman 3采用具象状态技术（REST）模型便于外部管理员控制。REST是基于HTTP的，而Mailman的默认对象表示的是JSON。这些协议是在一个大范围的编程语言和环境中是无处不在且受到良好支持的，使其很容易集成带有第三方系统的Mailman。REST完美契合于Mailman 3，而现在它的许多功能是通过REST的API被展示的。
+Mailman 3采用表述性状态传递技术（REST）模型便于外部管理员控制。REST是基于HTTP的，而Mailman的默认对象表示的是JSON。这些协议是在一个大范围的编程语言和环境中是无处不在且受到良好支持的，使其很容易集成带有第三方系统的Mailman。REST完美契合于Mailman 3，而现在它的许多功能是通过REST的API被展示的。
   
 这是一个功能强大的范例，以致很多的应用程序应该采用：提供一个核心引擎，更好地实现其基本功能，展露给REST的API以便查询和控制它。REST的 API不但提供了集成Mailman的另一种方法，而且也正在使用命令行界面，编写Python代码来访问内部API。这种架构是非常灵活的，可以被使用和集成，以一种超越了最初的视觉系统设计的方式。
   
