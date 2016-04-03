@@ -618,6 +618,7 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
             """See `IRule`."""
             return len(msgdata.get('rule_hits', [])) > 0
   
+<br>
     class Truth:
         """Look for any previous rule match."""
     
@@ -628,6 +629,10 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
         def check(self, mlist, msg, msgdata):
             """See `IRule`."""
             return True
+  
+### _分析：_
+  
+any规则在图中有两种跳转，规则匹配时跳转到moderation，不匹配时跳转到truth，因此其check方法的返回值为表达式“len(msgdata.get('rule_hits', [])) > 0”；truth规则在图中仅有一种无条件的跳转，因此其check方法的返回值即为确定的表达式“True”。
 
 
   
