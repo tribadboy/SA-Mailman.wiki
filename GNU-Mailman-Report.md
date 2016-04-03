@@ -342,7 +342,8 @@ Runners是Mailman中一组独立的进程。在一个主进程中管理所有run
       ......
    
 <br>
-  
+### _解析：_ 
+    
 上述代码仅摘录了Runner类中的三个方法，分别为初始化方法__init__, stop(self) , run(self) ,但这三个方法也表现出了runners的一些特质。从初始化方法中可以看出，runners中包括了一些相关属性。如
   
 * substitutions，初始时为配置的路径；
