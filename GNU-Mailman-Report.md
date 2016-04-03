@@ -697,7 +697,14 @@ ToDigest这个handler的作用便是将一个报文添加到摘要队列之中�
             # Send the message to the archiver queue.
             config.switchboards['archive'].enqueue(msg, msgdata)
   
-可以看出，ToArchive的代码与ToDigest比较相似，具体的处理过程也是先检查该报文是否可归档、并且是否已经归档，并有一些具体的检查方式。最后都是'config.switchboards['archive'].enqueue(......)'，在config的switchboards['archive']将该项入队，也即将报文发送至归档队列。config的switchboards列表包含了具体的入队对象，‘digest’项负责摘要；‘archive’项负责归档；‘out’项负责将消息发送至输出队列；‘nntp’项负责将消息发送至输出消息队列。详情请参看同目录下的to_outgoing.py和to_usenet.py。
+可以看出，ToArchive的代码与ToDigest比较相似，具体的处理过程也是先检查该报文是否可归档、并且是否已经归档，并有一些具体的检查方式。最后都是'config.switchboards['archive'].enqueue(......)'，在config的switchboards['archive']将该项入队，也即将报文发送至归档队列。config的switchboards列表包含了具体的入队对象，‘digest’项负责摘要；‘archive’项负责归档；‘out’项负责将消息发送至输出队列；‘nntp’项负责将消息发送至输出消息队列。详情请参看同目录下的to_outgoing.py和to_usenet.py。有关pipeline的内容上文有简单介绍，在这不再多述。
+  
+  
+***
+##10.6   VERP
+  
+
+
   
 
   
