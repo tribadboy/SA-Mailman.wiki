@@ -701,20 +701,42 @@ ToDigest这个handler的作用便是将一个报文添加到摘要队列之中�
   
   
 ***
-##10.6   VERP
+##10.7   VERP
   
-
-
+VERP（Variable Envelope Return Path），是一种使邮件列表明确收件人地址的技术。具体的源代码位置在src\mailman\mta\verp.py:
   
-
+    class VERPMixin:
+        def _get_sender(self, mlist, msg, msgdata):
+            """Return the recipient's address VERP encoded in the sender.
+    
+            :param mlist: The mailing list being delivered to.
+            :type mlist: `IMailingList`
+            :param msg: The original message being delivered.
+            :type msg: `Message`
+            :param msgdata: Additional message metadata for this delivery.
+            :type msgdata: dictionary
+            """
+            sender = super(VERPMixin, self)._get_sender(mlist, msg, msgdata)
+            if msgdata.get('verp', False):
+                log.debug('VERPing %s', msg.get('message-id'))
+                recipient = msgdata['recipient']
+                sender_mailbox, sender_domain = split_email(sender)
+                # Encode the recipient's address for VERP.
+                recipient_mailbox, recipient_domain = split_email(recipient)
+                if recipient_domain is None:
+                    log.info('Skipping VERP delivery to unqual recip: %s',
+                             recipient)
+                    return sender
+                return '{0}@{1}'.format(
+                    expand(config.mta.verp_format, dict(
+                        bounces=sender_mailbox,
+                        local=recipient_mailbox,
+                        domain=DOT.join(recipient_domain))),
+                    DOT.join(sender_domain))
+            else:
+                return sender
+          ......
   
-
-  
-
-
-  
-
-
 
 
 
