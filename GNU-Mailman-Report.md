@@ -358,3 +358,11 @@ Runners是Mailman中一组独立的进程。在一个主进程中管理所有run
   
 stop（）方法将stop标志置为true，而在run（）方法中执行进程的主循环。可以看到，在进行基本的操作外，stop标志决定了何时推出主循环，而来自键盘的中断信号也可以使其跳过主循环所在的try代码组。
   
+<br>
+### _原文：_ 
+> For example, there is an incoming queue runner with the sole job of accepting (or rejecting) messages from the upstream mail server. There is an outgoing queue runner with the sole job of communicating with the upstream mail server over SMTP in order to send messages out to the final recipients. There's an archiver queue runner, a bounce processing queue runner, a queue runner for forwarding messages to an NNTP server, a runner for composing digests, and several others.......
+  
+### _参考：_ 
+  
+在源代码的src\mailman\runners中，实现了很多runner的子类。其中包含了模块archive.py, bounce.py, command.py, digest.py, incoming.py, lmtp.py, nntp.py, outgoing.py, pipeline.py, rest.py, retry.py, virgin.py, 每一个均是runner的扩展。参看文档和源代码可知，每个runner负责一个处理过程，也即实现某个功能。如archive.py 负责归档， incoming.py 负责与上游邮件服务器通信，outgoing.py 负责给最终的收件人发邮件。
+  
