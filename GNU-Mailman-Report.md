@@ -750,6 +750,8 @@ REST即表述性状态传递（英文：Representational State Transfer，简称
   
 rest相关的代码在src\mailman\rest\目录之中。（ps：具体内容请参看文档和源代码，老实说，这两节的内容其实我也不太明白。）
   
+
+***
 ##10.9 国际化  （Internationalization）
   
 参看src\mailman\interfaces\languages.py:
@@ -793,6 +795,18 @@ rest相关的代码在src\mailman\rest\目录之中。（ps：具体内容请参
   
 可以看到，ctime方法中定义了一些国际通用的“星期”和“月份”标识，该方法最后会返回标准的时间格式' _('$wday $mon $day $hh:$mm:$ss $tzname $year')'以便于国际通用。
   
+  
+***
+##10.10 已学习课程 （Lessons Learned）
+  
+### _原文：_ 
+  
+> Use test driven development (TDD). ...... Remember the mantra: untested code is broken code.
+  
+### _讨论：_
+  
+
+
 
 
 
