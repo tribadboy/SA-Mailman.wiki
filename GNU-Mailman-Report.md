@@ -639,7 +639,7 @@ any规则在图中有两种跳转，规则匹配时跳转到moderation，不匹�
 ***
 ##10.6   Handlers 和 Pipelines
   
-![]示例图(https://camo.githubusercontent.com/2536f0fb7df8b44e15f03b0b2308027fb11f0df2/687474703a2f2f616f7361626f6f6b2e6f72672f696d616765732f6d61696c6d616e2f706970656c696e652e706e67)
+![示例图](https://camo.githubusercontent.com/2536f0fb7df8b44e15f03b0b2308027fb11f0df2/687474703a2f2f616f7361626f6f6b2e6f72672f696d616765732f6d61696c6d616e2f706970656c696e652e706e67)
   
 ### _讨论：_
   
