@@ -686,6 +686,8 @@ any规则在图中有两种跳转，规则匹配时跳转到moderation，不匹�
                     digest_number=digest_number)
               ......
   
+### _分析：_ 
+  
 ToDigest这个handler的作用便是将一个报文添加到摘要队列之中，便于提供消息的摘要副本。其处理过程如下：首先检查邮件列表是否是可摘要的（digestable）或者其元数据中是否有‘isdigest’项，若其不可摘要或已经被摘要过（含有'isdigest'）时，直接返回，结束处理过程。稍后打开邮箱，将其锁定并加入相应报文，通过比较size的大小检查digest摘要是否已经被发送。最后在config.switchboard['sdigest']中将该项入队。有一些handler与之类似，如toArchive:
   
     class ToArchive:
@@ -700,6 +702,8 @@ ToDigest这个handler的作用便是将一个报文添加到摘要队列之中�
                 return
             # Send the message to the archiver queue.
             config.switchboards['archive'].enqueue(msg, msgdata)
+  
+### _分析：_ 
   
 可以看出，ToArchive的代码与ToDigest比较相似，具体的处理过程也是先检查该报文是否可归档、并且是否已经归档，并有一些具体的检查方式。最后都是'config.switchboards['archive'].enqueue(......)'，在config的switchboards['archive']将该项入队，也即将报文发送至归档队列。config的switchboards列表包含了具体的入队对象，‘digest’项负责摘要；‘archive’项负责归档；‘out’项负责将消息发送至输出队列；‘nntp’项负责将消息发送至输出消息队列。详情请参看同目录下的to_outgoing.py和to_usenet.py。有关pipeline的内容上文有简单介绍，在这不再多述。
   
