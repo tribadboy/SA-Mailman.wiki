@@ -506,6 +506,41 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
   
 在Loop中定义了各种信号处理的安装方法。注释中提到“ # refresh the lock once per day.  The lock lifetime is 1 day + 6 hours”，由于锁的生命周期比唤醒的间隔时间长，所以在正常情况下锁应该永远不会因超时而破坏Mailman。在Loop中，各个信号的处理稍有不同（具体内容在signal中区分），如sighup_handler，其中包含了reopen（），即告诉了master需要重新打开日志文件，便于在轮换日志时使用。
   
+### _原文：_ 
+> In Mailman 3, the real command line interface for the master process is in the bin/mailman script, a kind of meta-script that contains a number of subcommands, in a style made popular by programs like Subversion.。。。。。。
+  
+### _参考：_ 
+  
+为了便于脚本的运行，Mailman 3提供了许多针对各种命令的元脚本，详细内容在源代码src\mailman\bin\mailman.py中，其中定义了相应的main（）方法：
+  
+    def main():
+        """bin/mailman"""
+        # Create the basic parser and add all globally common options.
+        parser = argparse.ArgumentParser(
+            description=_("""\
+            The GNU Mailman mailing list management system
+            Copyright 1998-2012 by the Free Software Foundation, Inc.
+            http://www.list.org
+            """),
+            formatter_class=argparse.RawDescriptionHelpFormatter)
+        parser.add_argument(
+            '-v', '--version',
+            action='version', version=MAILMAN_VERSION_FULL,
+            help=_('Print this version string and exit'))
+        parser.add_argument(
+            '-C', '--config',
+            help=_("""\
+            Configuration file to use.  If not given, the environment variable
+            MAILMAN_CONFIG_FILE is consulted and used if set.  If neither are
+            given, a default configuration file is loaded."""))
+       ......
+  
+### _分析：_
+  
+在main（）中创建了语法分析器parser，在parser中添加相应的参数，如“-v”代表程序版本，“-c”代表配置情况。根据提供的子命令，可以方便地启动、暂停、重启master和其子进程。当用户不知道存在哪些子命令时，输入“--help”便会以字母表的顺序显示所有的子命令。
+（# --help should display the subcommands by alphabetical order, except that 'mailman help' should be first.）
+
+
 
 
   
