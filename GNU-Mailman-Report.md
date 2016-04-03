@@ -570,6 +570,8 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
             message += '">'
             return message.format(self)
   
+### _分析：_ 
+  
 可以看出，Link的初始化伴随着确定相应的动作、函数、链和规则。link构成chain。当与之相关的规则匹配时，执行相应动作并link到一个新的部分；当规则不匹配时，又会执行其他的动作，并link到另一个部分。如上图显示，来自LMTP runner的输入报文，当规则匹配时，实心箭头指示消息流，而在规则不匹配时，点线箭头指示消息流。在__repr__方法中，根据链和函数的对应情况，对message报文的格式进行修改。
   
     class Chain:
@@ -600,6 +602,8 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
             # and allows .get_links() to be overridden.
             for link in self._links:
                 yield link
+  
+### _分析：_ 
   
 上述代码是Chain的基类，可以看出每个Chain对象都包含了名字、描述以及一个links[]链表，这也代表了每个chain都由多个link组成。方法append_link()可以向该链中添加link；flush（）可以使内置的link清空；get_links()可以获得link的迭代器，便于对每个link进行操作。关于rule的代码在src\mailman\rules\中。
   
