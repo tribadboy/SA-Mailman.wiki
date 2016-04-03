@@ -458,8 +458,54 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
 ### _分析：_
   
 文档中也提到了，为了确保同一时刻仅有一个master运行，master会获得一个全时锁，恰对应代码'lock = acquire_lock(options.options.force)'。然后实例化主循环类Loop，安装所有的信号处理器，'loop.install_signal_handlers()'，在启动相应的runners，并执行主循环过程。
+  
+    class Loop:
+        """Main control loop class."""
+        ......
+
+        def install_signal_handlers(self):
+            """Install various signals handlers for control from the master."""
+            log = logging.getLogger('mailman.runner')
+            # Set up our signal handlers.  Also set up a SIGALRM handler to
+            # refresh the lock once per day.  The lock lifetime is 1 day + 6 hours
+            # so this should be plenty.
+            def sigalrm_handler(signum, frame):
+                self._lock.refresh()
+                signal.alarm(SECONDS_IN_A_DAY)
+            signal.signal(signal.SIGALRM, sigalrm_handler)
+            signal.alarm(SECONDS_IN_A_DAY)
+            # SIGHUP tells the runners to close and reopen their log files.
+            def sighup_handler(signum, frame):
+                reopen()
+                for pid in self._kids:
+                    os.kill(pid, signal.SIGHUP)
+                log.info('Master watcher caught SIGHUP.  Re-opening log files.')
+            signal.signal(signal.SIGHUP, sighup_handler)
+            # SIGUSR1 is used by 'mailman restart'.
+            def sigusr1_handler(signum, frame):
+                for pid in self._kids:
+                    os.kill(pid, signal.SIGUSR1)
+                log.info('Master watcher caught SIGUSR1.  Exiting.')
+            signal.signal(signal.SIGUSR1, sigusr1_handler)
+            # SIGTERM is what init will kill this process with when changing run
+            # levels.  It's also the signal 'bin/mailman stop' uses.
+            def sigterm_handler(signum, frame):
+                for pid in self._kids:
+                    os.kill(pid, signal.SIGTERM)
+                log.info('Master watcher caught SIGTERM.  Exiting.')
+            signal.signal(signal.SIGTERM, sigterm_handler)
+            # SIGINT is what control-C gives.
+            def sigint_handler(signum, frame):
+                for pid in self._kids:
+                    os.kill(pid, signal.SIGINT)
+                log.info('Master watcher caught SIGINT.  Restarting.')
+            signal.signal(signal.SIGINT, sigint_handler)
 
 
+### _分析：_
+  
+在Loop中定义了各种信号处理的安装方法。注释中提到“ # refresh the lock once per day.  The lock lifetime is 1 day + 6 hours”，由于锁的生命周期比唤醒的间隔时间长，所以在正常情况下锁应该永远不会因超时而破坏Mailman。在Loop中，各个信号的处理稍有不同（具体内容在signal中区分），如sighup_handler，其中包含了reopen（），即告诉了master需要重新打开日志文件，便于在轮换日志时使用。
+  
 
 
   
