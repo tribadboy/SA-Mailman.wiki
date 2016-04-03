@@ -619,6 +619,7 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
             return len(msgdata.get('rule_hits', [])) > 0
   
 <br>
+
     class Truth:
         """Look for any previous rule match."""
     
