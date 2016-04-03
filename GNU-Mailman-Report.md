@@ -364,5 +364,17 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
   
 ### _参考：_ 
   
-在源代码的src\mailman\runners中，实现了很多runner的子类。其中包含了模块archive.py, bounce.py, command.py, digest.py, incoming.py, lmtp.py, nntp.py, outgoing.py, pipeline.py, rest.py, retry.py, virgin.py, 每一个均是runner的扩展。参看文档和源代码可知，每个runner负责一个处理过程，也即实现某个功能。如archive.py 负责归档， incoming.py 负责与上游邮件服务器通信，outgoing.py 负责给最终的收件人发邮件。
+在源代码的src\mailman\runners中，实现了很多runner的子类。其中包含了模块archive.py, bounce.py, command.py, digest.py, incoming.py, lmtp.py, nntp.py, outgoing.py, pipeline.py, rest.py, retry.py, virgin.py, 每一个均是runner的扩展。参看文档和源代码可知，每个runner负责一个处理过程，也即实现某个功能。如archive.py 负责归档， incoming.py 负责与上游邮件服务器通信，outgoing.py 负责给最终的收件人发邮件。如pipeline.py:
+  
+    class PipelineRunner(Runner):
+        def _dispose(self, mlist, msg, msgdata):
+            # Process the message through the mailing list's pipeline.
+            pipeline = (mlist.owner_pipeline
+                        if msgdata.get('to_owner', False)
+                        else mlist.posting_pipeline)
+            process(mlist, msg, msgdata, pipeline)
+            # Do not keep this message queued.
+            return False
+  
+可以看出，pipeline作为一个runner进程，拥有__dispose方法，以邮件列表、报文、元数据和自身为参数，通过管道处理报文消息。管道使用了邮件列表提供的管道，且返回false，不再保持这个报文队列。
   
