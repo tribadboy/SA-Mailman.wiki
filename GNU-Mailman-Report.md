@@ -539,6 +539,11 @@ stop（）方法将stop标志置为true，而在run（）方法中执行进程�
   
 在main（）中创建了语法分析器parser，在parser中添加相应的参数，如“-v”代表程序版本，“-c”代表配置情况。根据提供的子命令，可以方便地启动、暂停、重启master和其子进程。当用户不知道存在哪些子命令时，输入“--help”便会以字母表的顺序显示所有的子命令。
 （# --help should display the subcommands by alphabetical order, except that 'mailman help' should be first.）
+  
+  
+***
+##10.5 规则、环节和链   （Rules, Links, and Chains）
+  
 
 
 
