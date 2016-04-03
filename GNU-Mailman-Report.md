@@ -789,8 +789,9 @@ rest相关的代码在src\mailman\rest\目录之中。（ps：具体内容请参
 
         tzname = _('Server Local Time')
         ......
+        return _('$wday $mon $day $hh:$mm:$ss $tzname $year')
   
-
+可以看到，ctime方法中定义了一些国际通用的“星期”和“月份”标识，该方法最后会返回标准的时间格式' _('$wday $mon $day $hh:$mm:$ss $tzname $year')'以便于国际通用。
   
 
 
